@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f2d52" />
+  <title>Smart Campus | Campus made simpler</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            campus: { 950: '#102642', 900: '#15365c', 800: '#1d4b78', 700: '#2563a6', 100: '#eaf3ff', 50: '#f5f9ff' }
+          },
+          boxShadow: { soft: '0 12px 35px rgba(15, 45, 82, .08)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .nav-link.active { color:#1d4ed8; background:#eff6ff; }
+    .hidden-page { display:none; }
+    .glass { background:rgba(255,255,255,.12); backdrop-filter:blur(12px); }
+    input, select { outline:none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <div id="authView" class="min-h-screen grid lg:grid-cols-2">
+    <section class="hidden lg:flex relative overflow-hidden bg-gradient-to-br from-campus-950 via-campus-900 to-blue-700 p-14 text-white flex-col justify-between">
+      <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full border-[45px] border-white/5"></div>
+      <div class="absolute -bottom-36 -left-20 h-96 w-96 rounded-full bg-blue-400/10 blur-3xl"></div>
+      <div class="relative flex items-center gap-3">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-2xl">🎓</div>
+        <div><div class="text-xl font-bold tracking-tight">Smart Campus</div><div class="text-sm text-blue-100">Navigation & resource management</div></div>
+      </div>
+      <div class="relative max-w-xl">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[.22em] text-blue-200">Your campus, connected</p>
+        <h1 class="text-5xl font-bold leading-tight">Everything you need for a smarter campus day.</h1>
+        <p class="mt-6 max-w-lg text-lg leading-8 text-blue-100">Find facilities, check study spaces, keep up with events and discover student services in one simple place.</p>
+        <div class="mt-10 grid grid-cols-3 gap-3">
+          <div class="glass rounded-2xl p-4"><div class="text-2xl">🧭</div><div class="mt-2 text-sm font-semibold">Find places</div></div>
+          <div class="glass rounded-2xl p-4"><div class="text-2xl">🏫</div><div class="mt-2 text-sm font-semibold">Check rooms</div></div>
+          <div class="glass rounded-2xl p-4"><div class="text-2xl">📅</div><div class="mt-2 text-sm font-semibold">Join events</div></div>
+        </div>
+      </div>
+      <p class="relative text-xs text-blue-200">A student project demonstration</p>
+    </section>
+    <section class="flex items-center justify-center px-5 py-12 sm:px-10">
+      <div class="w-full max-w-md">
+        <div class="mb-9 flex items-center gap-3 lg:hidden">
+          <div class="grid h-11 w-11 place-items-center rounded-xl bg-campus-900 text-xl text-white">🎓</div>
+          <div><div class="font-bold text-campus-950">Smart Campus</div><div class="text-xs text-slate-500">Campus made simpler</div></div>
+        </div>
+        <div class="mb-8">
+          <p class="text-sm font-semibold text-blue-700">WELCOME TO SMART CAMPUS</p>
+          <h2 id="authHeading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Sign in to your account</h2>
+          <p id="authSubheading" class="mt-2 text-slate-500">Enter your details to continue to your campus dashboard.</p>
+        </div>
+        <div class="mb-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
+          <button id="loginTab" class="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-campus-900 shadow-sm">Sign in</button>
+          <button id="registerTab" class="rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-500">Create account</button>
+        </div>
+        <form id="authForm" class="space-y-4">
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700" for="authEmail">Email address</label>
+            <input id="authEmail" type="email" required autocomplete="email" placeholder="student@university.ac.uk" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700" for="authPassword">Password</label>
+            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+          </div>
+          <div id="confirmWrap" class="hidden">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700" for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password" minlength="6" placeholder="Enter your password again" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+          </div>
+          <p id="authMessage" class="hidden rounded-lg px-3 py-2 text-sm" role="alert"></p>
+          <button id="authSubmit" class="w-full rounded-xl bg-campus-900 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/15 transition hover:bg-campus-800 focus:ring-4 focus:ring-blue-200">Sign in</button>
+        </form>
+        <p class="mt-6 text-center text-xs leading-5 text-slate-400">Demo version: accounts and campus data are saved in this browser only.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="appView" class="hidden min-h-screen">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white lg:flex lg:flex-col">
+      <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+        <div class="grid h-10 w-10 place-items-center rounded-xl bg-campus-900 text-xl text-white">🎓</div>
+        <div><div class="font-bold text-campus-950">Smart Campus</div><div class="text-xs text-slate-500">Student portal</div></div>
+      </div>
+      <div class="px-4 pt-7">
+        <p class="px-3 pb-3 text-[10px] font-bold uppercase tracking-[.18em] text-slate-400">Workspace</p>
+        <nav class="space-y-1">
+          <button data-page="dashboard" class="nav-link active flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50">▦ <span>Dashboard</span></button>
+          <button data-page="navigation" class="nav-link flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50">⌖ <span>Campus navigation</span></button>
+          <button data-page="rooms" class="nav-link flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50">▤ <span>Room availability</span></button>
+          <button data-page="events" class="nav-link flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50">▦ <span>Campus events</span></button>
+          <button data-page="resources" class="nav-link flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50">▣ <span>Resources</span></button>
+        </nav>
+      </div>
+      <div class="mt-auto border-t border-slate-100 p-4">
+        <div class="mb-3 rounded-xl bg-campus-50 p-3"><p class="text-xs font-semibold text-campus-900">Need some help?</p><p class="mt-1 text-xs leading-5 text-slate-500">Visit the Student Hub for advice and support.</p></div>
+        <button id="logoutBtn" class="w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-500 hover:bg-slate-100">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <div class="lg:pl-64">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-8">
+        <div class="flex items-center gap-3">
+          <button id="mobileMenu" class="rounded-lg border border-slate-200 px-3 py-2 text-slate-600 lg:hidden" aria-label="Open menu">☰</button>
+          <div><p class="text-sm font-bold text-slate-800">Smart Campus Portal</p><p class="hidden text-xs text-slate-400 sm:block">Navigation & resource management</p></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="headerDate" class="hidden text-xs text-slate-500 md:block"></span>
+          <div class="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-sm font-bold text-blue-800">SC</div>
+          <span id="userEmail" class="hidden max-w-40 truncate text-xs font-semibold text-slate-600 sm:block"></span>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-9">
+        <section id="dashboardPage" class="page">
+          <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div><p class="text-sm font-semibold text-blue-700">YOUR CAMPUS AT A GLANCE</p><h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Good to see you 👋</h1><p class="mt-2 text-sm text-slate-500">Find your way around campus and make the most of your day.</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 shadow-sm"><span class="mr-2">📍</span> Campus overview</div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm text-slate-500">Campus locations</span><span class="rounded-xl bg-blue-50 p-2 text-xl">⌖</span></div><p class="mt-4 text-3xl font-bold text-campus-950">12</p><p class="mt-1 text-xs text-slate-400">Places around campus</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm text-slate-500">Rooms available</span><span class="rounded-xl bg-emerald-50 p-2 text-xl">🏫</span></div><p id="availableStat" class="mt-4 text-3xl font-bold text-campus-950">3</p><p class="mt-1 text-xs text-slate-400">Ready to use now</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm text-slate-500">Upcoming events</span><span class="rounded-xl bg-violet-50 p-2 text-xl">📅</span></div><p id="eventStat" class="mt-4 text-3xl font-bold text-campus-950">3</p><p class="mt-1 text-xs text-slate-400">On the campus calendar</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm text-slate-500">Student resources</span><span class="rounded-xl bg-amber-50 p-2 text-xl">📚</span></div><p class="mt-4 text-3xl font-bold text-campus-950">6</p><p class="mt-1 text-xs text-slate-400">Services and facilities</p></div>
+          </div>
+          <div class="mt-7 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+              <div class="mb-5 flex items-center justify-between"><div><h2 class="font-bold text-slate-900">Quick access</h2><p class="mt-1 text-xs text-slate-400">Jump straight to what you need</p></div><span class="text-xs font-medium text-blue-700">Explore campus</span></div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <button data-go="navigation" class="quick-card rounded-xl border border-slate-200 p-4 text-left transition hover:border-blue-300 hover:bg-blue-50/50"><span class="text-2xl">🧭</span><p class="mt-3 font-semibold">Campus navigation</p><p class="mt-1 text-xs text-slate-500">Find buildings and facilities</p></button>
+                <button data-go="rooms" class="quick-card rounded-xl border border-slate-200 p-4 text-left transition hover:border-blue-300 hover:bg-blue-50/50"><span class="text-2xl">🏫</span><p class="mt-3 font-semibold">Room availability</p><p class="mt-1 text-xs text-slate-500">Find an available study space</p></button>
+                <button data-go="events" class="quick-card rounded-xl border border-slate-200 p-4 text-left transition hover:border-blue-300 hover:bg-blue-50/50"><span class="text-2xl">📅</span><p class="mt-3 font-semibold">Campus events</p><p class="mt-1 text-xs text-slate-500">See what's happening</p></button>
+                <button data-go="resources" class="quick-card rounded-xl border border-slate-200 p-4 text-left transition hover:border-blue-300 hover:bg-blue-50/50"><span class="text-2xl">📚</span><p class="mt-3 font-semibold">Student resources</p><p class="mt-1 text-xs text-slate-500">Discover helpful services</p></button>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+              <h2 class="font-bold text-slate-900">Campus updates</h2><p class="mt-1 text-xs text-slate-400">Helpful reminders for students</p>
+              <div class="mt-5 space-y-5">
+                <div class="flex gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-blue-500"></span><div><p class="text-sm font-semibold">Library study area</p><p class="mt-1 text-xs leading-5 text-slate-500">Quiet study spaces are available on Level 2.</p></div></div>
+                <div class="flex gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-500"></span><div><p class="text-sm font-semibold">Student support</p><p class="mt-1 text-xs leading-5 text-slate-500">Visit the Student Hub for help and guidance.</p></div></div>
+                <div class="flex gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-amber-500"></span><div><p class="text-sm font-semibold">Campus reminder</p><p class="mt-1 text-xs leading-5 text-slate-500">Check event details before attending.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="navigationPage" class="page hidden-page">
+          <div class="mb-7"><p class="text-sm font-semibold text-blue-700">EXPLORE YOUR CAMPUS</p><h1 class="mt-1 text-3xl font-bold text-slate-900">Campus navigation</h1><p class="mt-2 text-sm text-slate-500">Search for a campus building or facility.</p></div>
+          <div class="mb-5 flex flex-col gap-3 sm:flex-row"><input id="placeSearch" placeholder="Search library, computer lab, cafeteria..." class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100" /></div>
+          <div id="placesGrid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+          <div class="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-6 text-blue-900"><strong>Navigation demo:</strong> These are sample campus destinations. Add your university's verified building addresses, floor details and map links before using this as a live navigation service.</div>
+        </section>
+
+        <section id="roomsPage" class="page hidden-page">
+          <div class="mb-7"><p class="text-sm font-semibold text-blue-700">FIND YOUR SPACE</p><h1 class="mt-1 text-3xl font-bold text-slate-900">Room availability</h1><p class="mt-2 text-sm text-slate-500">Check sample rooms and update their availability.</p></div>
+          <div class="mb-5 flex flex-col gap-3 sm:flex-row"><input id="roomSearch" placeholder="Search room or building..." class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100" /><select id="roomFilter" class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"><option value="all">All rooms</option><option value="available">Available</option><option value="busy">In use</option></select></div>
+          <div id="roomsGrid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <section id="eventsPage" class="page hidden-page">
+          <div class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="text-sm font-semibold text-blue-700">WHAT'S HAPPENING</p><h1 class="mt-1 text-3xl font-bold text-slate-900">Campus events</h1><p class="mt-2 text-sm text-slate-500">Browse activities and add a new event.</p></div><button id="openEventForm" class="rounded-xl bg-campus-900 px-4 py-3 text-sm font-semibold text-white hover:bg-campus-800">＋ Add event</button></div>
+          <div id="eventFormWrap" class="mb-6 hidden rounded-2xl border border-blue-100 bg-white p-5 shadow-soft"><h2 class="font-bold">Create an event</h2><form id="eventForm" class="mt-4 grid gap-3 sm:grid-cols-3"><input id="eventName" required placeholder="Event name" class="rounded-xl border border-slate-200 px-3 py-3 text-sm" /><input id="eventDate" required type="date" class="rounded-xl border border-slate-200 px-3 py-3 text-sm" /><input id="eventVenue" required placeholder="Venue" class="rounded-xl border border-slate-200 px-3 py-3 text-sm" /><div class="flex gap-2 sm:col-span-3"><button class="rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white">Save event</button><button type="button" id="cancelEvent" class="rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-600">Cancel</button></div></form></div>
+          <div id="eventsGrid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <section id="resourcesPage" class="page hidden-page">
+          <div class="mb-7"><p class="text-sm font-semibold text-blue-700">HERE TO HELP</p><h1 class="mt-1 text-3xl font-bold text-slate-900">Campus resources</h1><p class="mt-2 text-sm text-slate-500">Find useful facilities and student services.</p></div>
+          <div id="resourcesGrid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+        <footer class="mt-12 border-t border-slate-200 py-6 text-center text-xs text-slate-400">Smart Campus Navigation & Resource Management System · Student project demonstration</footer>
+      </main>
+    </div>
+    <div id="mobileNav" class="fixed inset-y-0 left-0 z-50 hidden w-72 bg-white p-5 shadow-2xl lg:hidden">
+      <div class="mb-8 flex items-center justify-between"><div class="font-bold text-campus-950">🎓 Smart Campus</div><button id="closeMobileMenu" class="rounded-lg px-3 py-2 hover:bg-slate-100">✕</button></div>
+      <nav class="space-y-2">
+        <button data-page="dashboard" class="nav-link active block w-full rounded-xl px-3 py-3 text-left text-sm font-semibold">▦ Dashboard</button>
+        <button data-page="navigation" class="nav-link block w-full rounded-xl px-3 py-3 text-left text-sm font-semibold">⌖ Campus navigation</button>
+        <button data-page="rooms" class="nav-link block w-full rounded-xl px-3 py-3 text-left text-sm font-semibold">▤ Room availability</button>
+        <button data-page="events" class="nav-link block w-full rounded-xl px-3 py-3 text-left text-sm font-semibold">▦ Campus events</button>
+        <button data-page="resources" class="nav-link block w-full rounded-xl px-3 py-3 text-left text-sm font-semibold">▣ Resources</button>
+        <button id="mobileLogout" class="mt-8 block w-full rounded-xl bg-slate-100 px-3 py-3 text-left text-sm font-semibold">↪ Sign out</button>
+      </nav>
+    </div>
+    <div id="mobileBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 lg:hidden"></div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const defaults = {
+  places: [
+    {name:'Library', icon:'📚', desc:'Learning and study resources, books and computers.', type:'Study area', search:'library learning study books'},
+    {name:'Student Hub', icon:'🤝', desc:'Student support, advice and general enquiries.', type:'Student services', search:'student hub support help'},
+    {name:'Computer Lab', icon:'💻', desc:'Computers and IT facilities for practical sessions.', type:'Teaching space', search:'computer lab technology it'},
+    {name:'Lecture Theatre', icon:'🎤', desc:'Large teaching space for lectures and presentations.', type:'Teaching space', search:'lecture theatre classroom teaching'},
+    {name:'Cafeteria', icon:'☕', desc:'Food, drinks and a place to take a break.', type:'Food and drink', search:'cafeteria food cafe'},
+    {name:'Sports Centre', icon:'⚽', desc:'Sports and fitness facilities.', type:'Sports', search:'sports centre gym fitness'}
+  ],
+  rooms: [
+    {id:1,name:'Room A101',building:'Main Building',capacity:30,available:true},
+    {id:2,name:'Room B204',building:'Technology Building',capacity:25,available:false},
+    {id:3,name:'Room C012',building:'Library',capacity:12,available:true},
+    {id:4,name:'Room D110',building:'Science Building',capacity:40,available:true}
+  ],
+  events: [
+    {id:1,name:'Student Welcome Session',date:'2026-12-18',venue:'Lecture Theatre',icon:'🎓'},
+    {id:2,name:'Technology Workshop',date:'2026-12-21',venue:'Computer Lab',icon:'💡'},
+    {id:3,name:'Sustainability Day',date:'2027-01-08',venue:'Main Hall',icon:'🌱'}
+  ],
+  resources: [
+    {name:'Library Services',icon:'📖',desc:'Books, online journals, study spaces and research support.',category:'Learning'},
+    {name:'IT Support',icon:'🖥️',desc:'Help with university accounts, Wi-Fi and computer access.',category:'Technology'},
+    {name:'Student Support',icon:'🧑‍🎓',desc:'Academic guidance, wellbeing information and student advice.',category:'Support'},
+    {name:'Sports Facilities',icon:'🏃',desc:'Sports spaces and activities for students.',category:'Wellbeing'},
+    {name:'Food and Refreshments',icon:'🍽️',desc:'Campus food and refreshment facilities.',category:'Facilities'},
+    {name:'Accessibility',icon:'♿',desc:'Information about accessible routes and campus facilities.',category:'Access'}
+  ]
+};
+const read = (key, fallback) => { try { const v=localStorage.getItem('sc_'+key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } };
+const save = (key, value) => localStorage.setItem('sc_'+key, JSON.stringify(value));
+let rooms = read('rooms', defaults.rooms), events = read('events', defaults.events), users = read('users', []);
+let currentUser = sessionStorage.getItem('sc_user') || '';
+let authMode = 'login';
+
+function setAuthMode(mode) {
+  authMode=mode;
+  $('loginTab').className = mode==='login' ? 'rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-campus-900 shadow-sm' : 'rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-500';
+  $('registerTab').className = mode==='register' ? 'rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-campus-900 shadow-sm' : 'rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-500';
+  $('authHeading').textContent = mode==='login' ? 'Sign in to your account' : 'Create your account';
+  $('authSubheading').textContent = mode==='login' ? 'Enter your details to continue to your campus dashboard.' : 'Register to access campus services.';
+  $('confirmWrap').classList.toggle('hidden', mode!=='register');
+  $('confirmPassword').required = mode==='register';
+  $('authSubmit').textContent = mode==='login' ? 'Sign in' : 'Create account';
+  $('authMessage').classList.add('hidden');
+}
+$('loginTab').addEventListener('click',()=>setAuthMode('login'));
+$('registerTab').addEventListener('click',()=>setAuthMode('register'));
+function showMessage(message, good=false) {
+  $('authMessage').textContent=message;
+  $('authMessage').className='rounded-lg px-3 py-2 text-sm '+(good?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700');
+}
+$('authForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const email=$('authEmail').value.trim().toLowerCase(), password=$('authPassword').value;
+  if(authMode==='register') {
+    if(password.length<6) return showMessage('Password must contain at least 6 characters.');
+    if(password!==$('confirmPassword').value) return showMessage('Passwords do not match.');
+    if(users.some(u=>u.email===email)) return showMessage('An account with this email already exists.');
+    const hash=await digest(password);
+    users.push({email,hash}); save('users',users); showMessage('Account created. You can now sign in.',true); setAuthMode('login');
+  } else {
+    const hash=await digest(password), user=users.find(u=>u.email===email && u.hash===hash);
+    if(!user) return showMessage('Email or password is incorrect. Please register if you are a new user.');
+    login(email);
+  }
+});
+async function digest(value) {
+  if(window.crypto?.subtle) {
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+    return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  return btoa(unescape(encodeURIComponent(value)));
+}
+function login(email) { currentUser=email; sessionStorage.setItem('sc_user',email); $('authView').classList.add('hidden'); $('appView').classList.remove('hidden'); $('userEmail').textContent=email; $('headerDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}); renderAll(); navigate('dashboard'); }
+function logout() { currentUser=''; sessionStorage.removeItem('sc_user'); $('appView').classList.add('hidden'); $('authView').classList.remove('hidden'); $('authForm').reset(); setAuthMode('login'); closeMobile(); }
+$('logoutBtn').addEventListener('click',logout); $('mobileLogout').addEventListener('click',logout);
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden-page'));
+  $(page+'Page').classList.remove('hidden-page');
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  closeMobile(); window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
+function closeMobile() { $('mobileNav').classList.add('hidden'); $('mobileBackdrop').classList.add('hidden'); }
+$('mobileMenu').addEventListener('click',()=>{$('mobileNav').classList.remove('hidden');$('mobileBackdrop').classList.remove('hidden');});
+$('closeMobileMenu').addEventListener('click',closeMobile); $('mobileBackdrop').addEventListener('click',closeMobile);
+
+function renderPlaces(query='') {
+  const filtered=defaults.places.filter(p=>(p.name+' '+p.desc+' '+p.type+' '+p.search).toLowerCase().includes(query.toLowerCase()));
+  $('placesGrid').innerHTML=filtered.length ? filtered.map(p=>`<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-blue-200"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-2xl">${p.icon}</div><h3 class="mt-4 font-bold text-slate-900">${escapeHtml(p.name)}</h3><p class="mt-2 min-h-10 text-sm leading-6 text-slate-500">${escapeHtml(p.desc)}</p><span class="mt-4 inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">${escapeHtml(p.type)}</span></article>`).join('') : empty('No locations found. Try another search.');
+}
+function renderRooms() {
+  const q=$('roomSearch').value.toLowerCase(), f=$('roomFilter').value;
+  const filtered=rooms.filter(r=>(r.name+' '+r.building).toLowerCase().includes(q)&&(f==='all'||(f==='available'&&r.available)||(f==='busy'&&!r.available)));
+  $('roomsGrid').innerHTML=filtered.length ? filtered.map(r=>`<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><div class="flex items-start justify-between"><div><p class="text-xs font-semibold uppercase tracking-wider text-slate-400">${escapeHtml(r.building)}</p><h3 class="mt-2 text-lg font-bold text-slate-900">${escapeHtml(r.name)}</h3></div><span class="rounded-full px-3 py-1 text-xs font-semibold ${r.available?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700'}">${r.available?'Available':'In use'}</span></div><p class="mt-4 text-sm text-slate-500">👥 Capacity: ${r.capacity} people</p><button data-room="${r.id}" class="mt-5 w-full rounded-xl border border-blue-100 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-100">${r.available?'Mark in use':'Mark available'}</button></article>`).join('') : empty('No rooms match your search.');
+  document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{const room=rooms.find(r=>r.id===Number(b.dataset.room));room.available=!room.available;save('rooms',rooms);renderRooms();updateStats();}));
+}
+function renderEvents() {
+  $('eventsGrid').innerHTML=events.length ? [...events].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><div class="flex items-center justify-between"><span class="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-2xl">${e.icon||'📌'}</span><span class="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">Campus event</span></div><h3 class="mt-4 font-bold text-slate-900">${escapeHtml(e.name)}</h3><p class="mt-3 text-sm text-slate-500">📅 ${escapeHtml(e.date)}</p><p class="mt-2 text-sm text-slate-500">📍 ${escapeHtml(e.venue)}</p></article>`).join('') : empty('No events have been added yet.');
+}
+function renderResources() {
+  $('resourcesGrid').innerHTML=defaults.resources.map(r=>`<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><div class="grid h-11 w-11 place-items-center rounded-xl bg-amber-50 text-2xl">${r.icon}</div><h3 class="mt-4 font-bold text-slate-900">${escapeHtml(r.name)}</h3><p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">${escapeHtml(r.desc)}</p><span class="mt-4 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">${escapeHtml(r.category)}</span></article>`).join('');
+}
+function empty(message) { return `<div class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 md:col-span-2 xl:col-span-3">${message}</div>`; }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function updateStats() { $('availableStat').textContent=rooms.filter(r=>r.available).length; $('eventStat').textContent=events.length; }
+function renderAll() { renderPlaces(); renderRooms(); renderEvents(); renderResources(); updateStats(); }
+$('placeSearch').addEventListener('input',e=>renderPlaces(e.target.value));
+$('roomSearch').addEventListener('input',renderRooms); $('roomFilter').addEventListener('change',renderRooms);
+$('openEventForm').addEventListener('click',()=>$('eventFormWrap').classList.toggle('hidden'));
+$('cancelEvent').addEventListener('click',()=>$('eventFormWrap').classList.add('hidden'));
+$('eventForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  events.push({id:Date.now(),name:$('eventName').value.trim(),date:$('eventDate').value,venue:$('eventVenue').value.trim(),icon:'📌'});
+  save('events',events); $('eventForm').reset(); $('eventFormWrap').classList.add('hidden'); renderEvents(); updateStats();
+});
+if(currentUser) login(currentUser);
+</script>
+</body>
+</html>
